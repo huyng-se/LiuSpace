@@ -1,0 +1,7 @@
+iaq_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../../data/lakehouse/iaq_analytics.duckdb
+      threads: 4
