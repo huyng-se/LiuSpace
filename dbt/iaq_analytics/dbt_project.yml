@@ -1,0 +1,19 @@
+name: iaq_analytics
+version: "1.0.0"
+config-version: 2
+profile: iaq_analytics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  iaq_analytics:
+    bronze:
+      +materialized: view
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_sensor_readings_clean
+    columns:
+      - name: sensor_reading_key
+        tests: [not_null, unique]
+      - name: event_id
+        tests: [not_null]
+      - name: event_timestamp
+        tests: [not_null]
+      - name: room_id
+        tests: [not_null]
+      - name: device_id
+        tests: [not_null]
+  - name: fact_sensor_reading
+    columns:
+      - name: sensor_reading_key
+        tests: [not_null, unique]
+      - name: event_id
+        tests: [not_null]
+      - name: room_key
+        tests: [not_null]
+      - name: device_key
+        tests: [not_null]
+  - name: obt_room_air_quality_daily
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: room_id
+        tests: [not_null]

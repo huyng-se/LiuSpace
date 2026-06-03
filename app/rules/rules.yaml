@@ -1,0 +1,36 @@
+rules:
+  - rule_id: pm25_warning
+    metric: pm25
+    operator: ">="
+    threshold: 35
+    severity: warning
+    message_template: "PM2.5 is elevated in room {room_id}: {metric_value} ug/m3. Consider turning on purifier and reducing indoor pollution sources."
+    actions:
+      - notify_user
+      - turn_on_air_purifier
+  - rule_id: pm25_critical
+    metric: pm25
+    operator: ">="
+    threshold: 75
+    severity: critical
+    message_template: "PM2.5 is critical in room {room_id}: {metric_value} ug/m3. Move sensitive members away from the room if possible and run purifier."
+    actions:
+      - notify_user
+      - turn_on_air_purifier
+  - rule_id: co2_ventilation_warning
+    metric: co2
+    operator: ">="
+    threshold: 1200
+    severity: warning
+    message_template: "CO2 is high in room {room_id}: {metric_value} ppm. Improve ventilation if outdoor air quality is acceptable."
+    actions:
+      - notify_user
+  - rule_id: voc_warning
+    metric: voc
+    operator: ">="
+    threshold: 500
+    severity: warning
+    message_template: "VOC level is elevated in room {room_id}: {metric_value} ppb. Check cleaning products, paint, incense, or cooking sources."
+    actions:
+      - notify_user
+      - turn_on_air_purifier

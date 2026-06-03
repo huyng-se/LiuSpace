@@ -1,0 +1,16 @@
+n_households: 300
+rooms_per_household_min: 2
+rooms_per_household_max: 5
+days_history: 30
+stream_minutes: 240
+base_events_per_min: 80
+burst_multiplier: 8
+burst_windows: ["07:00-07:20", "18:00-18:40"]
+late_arrival_rate: 0.10
+late_delay_min_max: [3, 60]
+out_of_order_rate: 0.05
+duplicate_rate_stream: 0.015
+missing_metric_rate: 0.025
+calibration_drift_rate: 0.08
+schema_change_date: "2026-05-15"
+random_seed: 42
